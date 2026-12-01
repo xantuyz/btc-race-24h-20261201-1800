@@ -88,6 +88,7 @@ export type HarnessMessage = Hello | Batch | Done;
 export interface BuyOrder { side: 'buy'; client_id: string; symbol: string; notional_quote_units: U64; max_slippage_bps: number }
 export interface SellOrder { side: 'sell'; client_id: string; symbol: string; qty: U64; max_slippage_bps: number }
 export type Order = BuyOrder | SellOrder;
+export interface Reply { type: 'reply'; seq: number; orders: Order[] }
 
 /** bigint, a u64 decimal string, or a non-negative safe integer. */
 export type Amount = bigint | string | number;
