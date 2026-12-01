@@ -145,7 +145,7 @@ export class BarsState {
     return this.warmupBars > 0 && this.seq < this.warmupBars;
   }
 
-  /** The latest close of the symbol, or null before its first bar. */
+  /** The symbol's latest close, or null before its first bar (a buy then is rejected no_bar). */
   close(symbol: string): bigint | null {
     const b = this.latest.get(symbol);
     return b === undefined ? null : BigInt(b.c);
