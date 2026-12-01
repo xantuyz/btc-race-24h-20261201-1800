@@ -303,8 +303,8 @@ export async function runBars(bot: Bot, io: { input?: NodeJS.ReadableStream; out
   const output = io.output ?? process.stdout;
   const encoder = new TextEncoder();
   const lines = createInterface({ input, crlfDelay: Infinity });
-  let lineNo = 0;
   let state: BarsState | null = null;
+  let lineNo = 0;
   try {
     for await (const line of lines) {
       lineNo++;
